@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Social App</title>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<script type="module" src="https://unpkg.com/threejs-toys@0.0.8/build/threejs-toys.module.cdn.min.js"></script>
+</head>
+
+<body>
+
+<div id="particles-canvas-container"></div>
+
+<div class="background">
+<div class="shape"></div>
+<div class="shape"></div>
+</div>
+
+<div class="header hidden">
+<h1>Social App</h1>
+</div>
+
+<!-- ⭐ AUTH CARD -->
+<div class="glass-card-wrapper" id="auth">
+
+<!-- LOGIN -->
+<form id="loginForm">
+<h3>Log In</h3>
+
+<label>Username</label>
+<input id="loginUser" required>
+
+<label>Password</label>
+<input type="password" id="loginPass" required>
+
+<button type="submit">Log In</button>
+<p class="toggle-link" id="toggleLink">Don't have account? Signup</p>
+</form>
+
+<!-- SIGNUP -->
+<form id="signupForm" class="hidden">
+<h3>Sign Up</h3>
+
+<label>Username</label>
+<input id="signUser" required>
+
+<label>Email</label>
+<input type="email" id="signEmail" required>
+
+<label>Password</label>
+<input type="password" id="signPass" required>
+
+<button type="submit">Send OTP</button>
+<p class="toggle-link" id="toggleLinkSignup">Back to login</p>
+</form>
+
+<!-- OTP -->
+<form id="otpForm" class="hidden">
+<h3>Email Verification</h3>
+
+<label>Enter OTP</label>
+<input id="otpCode" required>
+
+<button type="submit">Verify Account</button>
+</form>
+
+</div>
+
+<!-- ⭐ MAIN APP -->
+<div class="app-container hidden" id="app">
+
+<div class="sidebar">
+<button id="logoutBtn" class="logout-btn">Log out</button>
+</div>
+
+<div class="main-content">
+
+<div class="post-card">
+<h2>What's on your mind?</h2>
+
+<!-- ⭐ AI PROGRESS BAR -->
+<div id="aiProgressWrapper">
+<div id="aiBar"></div>
+</div>
+
+<!-- ⭐ LIVE TOXIC METER -->
+<div id="toxMeter" class="tox-meter hidden">
+Toxic score : <span id="toxScore">0%</span>
+</div>
+
+<form id="postForm">
+
+<textarea 
+id="postText" 
+rows="3" 
+placeholder="Write something or upload image..."
+></textarea>
+
+<input id="postImage" type="file" accept="image/*" />
+
+<button type="submit" id="postBtn">
+<span id="postTextBtn">Post</span>
+<span id="loader" class="loader hidden"></span>
+</button>
+
+</form>
+</div>
+
+<div class="feed-container" id="feed"></div>
+
+</div>
+</div>
+
+<!-- ⭐ TOAST -->
+<div id="toast"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

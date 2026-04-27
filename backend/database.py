@@ -1,0 +1,24 @@
+import os
+from sqlalchemy import create_engine
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+
+# ⭐ AUTO DELETE OLD DB (VERY IMPORTANT)
+if os.path.exists("app.db"):
+    os.remove("app.db")
+    print("✅ Old database deleted → Fresh DB will be created")
+
+DATABASE_URL = "sqlite:///app.db"
+
+engine = create_engine(
+    DATABASE_URL,
+    connect_args={"check_same_thread": False}
+)
+
+SessionLocal = sessionmaker(
+    autoflush=False,
+    autocommit=False,
+    bind=engine
+)
+
+Base = declarative_base()
