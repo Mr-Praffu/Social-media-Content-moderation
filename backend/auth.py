@@ -66,7 +66,6 @@ def get_current_user(
     if user is None:
         raise credentials_exception
 
-    # ⭐ IMPORTANT → allow only verified users
     if not user.is_verified:
         raise HTTPException(403, "Email not verified")
 
@@ -81,9 +80,8 @@ def generate_otp():
 
 # ================= EMAIL SENDER =================
 
-# ⭐ VERY IMPORTANT → use YOUR gmail + app password
 SMTP_EMAIL = "prafullawalunj125@gmail.com"
-SMTP_PASSWORD = "hpnb uzsn mksz tbyv"
+SMTP_PASSWORD = "xkvu gtpc sxjy pfzt"
 
 
 def send_otp_email(receiver_email, otp_code):
@@ -94,7 +92,7 @@ def send_otp_email(receiver_email, otp_code):
         msg["Subject"] = "Your Social App OTP Verification"
 
         body = f"""
-Hello 👋
+Hello
 
 Your OTP is: {otp_code}
 
@@ -102,18 +100,18 @@ This OTP will expire in 5 minutes.
 
 If you did not request this, please ignore.
 
-– Social Moderation AI System
+Social Moderation AI System
 """
         msg.attach(MIMEText(body, "plain"))
 
         server = smtplib.SMTP("smtp.gmail.com", 587)
         server.starttls()
         server.login(SMTP_EMAIL, SMTP_PASSWORD)
-
         server.sendmail(SMTP_EMAIL, receiver_email, msg.as_string())
         server.quit()
 
-        print("✅ OTP email sent")
-
+        print("OTP email sent")
+        return True
     except Exception as e:
-        print("❌ Email send error:", e)
+        print("Email send error:", e)
+        return False

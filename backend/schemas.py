@@ -1,13 +1,12 @@
-from pydantic import BaseModel
-from typing import Optional, Dict
+from pydantic import BaseModel, ConfigDict
+from typing import Optional
 from datetime import datetime
 
 
 class UserSchema(BaseModel):
     username: str
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 class UserCreate(BaseModel):
     username: str
@@ -33,6 +32,4 @@ class Post(PostBase):
     is_flagged: bool
     flag_reasons: Optional[str]
 
-    class Config:
-        orm_mode = True
-
+    model_config = ConfigDict(from_attributes=True)

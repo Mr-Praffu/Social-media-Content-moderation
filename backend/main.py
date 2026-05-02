@@ -73,10 +73,13 @@ def signup(user: UserCreate, db: Session = Depends(get_db)):
         created_at=datetime.utcnow()
     )
 
+    email_sent = send_otp_email(user.email, otp_code)
+
+    if not email_sent:
+        raise HTTPException(500, "Failed to send OTP email. Check SMTP credentials.")
+
     db.add(otp_entry)
     db.commit()
-
-    send_otp_email(user.email, otp_code)
 
     return {"message": "OTP sent to email"}
 
